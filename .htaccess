@@ -1,0 +1,14 @@
+# Enable rewrite engine
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Force www
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^(.*)$ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirect index.html to root
+RewriteCond %{THE_REQUEST} \s/+(index\.html)\s [NC]
+RewriteRule ^index\.html$ https://www.fist-o.com/ [L,R=301]

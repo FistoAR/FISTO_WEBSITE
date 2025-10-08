@@ -1,0 +1,212 @@
+.model{
+    margin: 50px 10%;
+    margin-top: 100px;
+}
+
+.model-con{
+    display: flex;
+	padding: 20px 0;
+	justify-content:center;
+	align-items: center;
+	overflow:hidden;
+}
+.model-con model-viewer{
+	width: 100%;
+  height: 300px;
+  background-color: #eee;
+  border-radius: 20px;
+}
+.model-one{
+    width: 33%;
+    padding: 0 10px;
+}
+.model-one model-viewer{
+
+  background-color: #222;
+}
+.model-con video{
+    width: 100%;
+    border-radius: 20px;
+    
+}
+.model-two{
+    width: 33%;
+    padding: 0 10px;
+
+}
+.model-two model-viewer{
+
+    background-color: #fdc62e;
+  }
+.model-three{
+    width: 33%;
+    padding: 0 10px;
+
+}
+.model-three model-viewer{
+
+    background-color: #fd4753;
+}
+
+
+.clrfour model-viewer{ background-color: #ececea;}
+.clrfive model-viewer{ background-color: #2cd06f;}
+.clrsix model-viewer{ background-color: #167dfe;}
+
+@media(max-width: 900px){
+    .model-con{
+        display:block; 
+        justify-content:center;
+        align-items: center;
+        overflow:hidden;
+        padding: 0;
+
+    }
+    .model-one{
+        width: 80%;
+        padding: 10px 0;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+    .model-two{
+        width: 80%;   
+        padding: 10px 0;
+        margin: 0 auto;
+
+    }
+    .model-three{
+        width: 80%; 
+        padding: 10px 0;
+        margin: 0 auto;
+
+    }
+}
+@media (max-width: 400px){
+    .model-con model-viewer{
+      height: 200px;
+     
+    }
+}
+
+
+/*================================  Ecommerce  ====================================*/
+
+.Ecom{
+
+    margin-top: 100px;
+    padding-bottom: 50px;
+    justify-content:center;
+    align-items: center;
+    margin: 0 10%;
+}
+    
+.Ecom .intra-container{
+        padding: 20px 0 0 0;
+      display: flex;
+      justify-content:center;
+      align-items: center;
+}
+.Ecom .intra-image{
+	width: 50%;
+  position: relative;
+  margin: 0 0 0 30px;
+
+}
+.Ecom-text h1{
+    font-size: 35px;
+}
+.Ecom-text ul{
+    color: var(--second-clr);
+    margin-left: 20px;
+}
+
+
+@media (max-width: 1000px){
+.Ecom .intra-container{
+	width: 100%;   
+	display: block;
+}
+.Ecom .intra-text{
+    width: 100%;
+
+}
+.Ecom .intra-image{
+width: 100%;
+margin: 0;
+
+}
+
+
+}
+
+/*================================  BIG MODEL  ====================================*/
+
+.bigModel{
+    margin: 0 10%;
+    position: relative;
+}
+.bigModel-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #eee;
+    padding: 50px 20px;
+    border-radius: 30px;
+    margin-top: 200px;
+    width: 100%;
+}
+.bigModel model-viewer{
+   margin-top: -200px;
+    width: 100%;
+  height: 300px;
+  background-color:transparent;
+
+}
+.bigModel-left{ width: 30%; text-align: center;}
+
+
+.bigModel-right{ width: 30%; text-align: center;}
+
+.bigModel-model{ width: 40%;}
+@media (max-width: 800px){
+    .bigModel-container{
+        flex-direction: column;
+    }
+    .bigModel model-viewer{
+        margin-top: 0;
+         width: 300px;
+       height: 300px;
+     
+     }
+     .bigModel-left{
+        width: 100%;
+        padding: 10px 0;
+    }
+    .bigModel-right{ width: 100%;   padding: 10px 0;
+    }
+}
+
+
+/*================================  2d/3d ====================================*/
+
+.animation-container{
+    margin: 0 10%;
+    text-align: center;
+    margin-top: 50px;
+}
+.animation-text h2{
+    font-size: 35px;
+    color: var(--font-clr);
+    font-weight: 600;
+}
+.animation-text p{
+    color: var(--second-clr);
+}
+.animation-image  model-viewer{
+	width: 80%;
+  height: 550px;
+  margin: 0 auto;
+  background-color: #eee;
+  border-radius: 20px;
+}

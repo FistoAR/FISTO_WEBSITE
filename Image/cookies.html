@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Clear Cookies</title>
+</head>
+<body>
+  <h2>Cookie Manager</h2>
+  <button onclick="setCookie()">Set Cookie</button>
+  <button onclick="showCookies()">Show Cookies</button>
+  <button onclick="clearAllCookies()">Clear All Cookies</button>
+
+  <script>
+    function setCookie() {
+      document.cookie = "username=Ajay; max-age=86400; path=/";
+      document.cookie = "theme=dark; max-age=86400; path=/";
+      alert("Cookies set!");
+    }
+
+    function showCookies() {
+      alert("Current cookies: " + document.cookie);
+    }
+
+    function clearAllCookies() {
+      const cookies = document.cookie.split(";");
+
+      for (let cookie of cookies) {
+        const eqPos = cookie.indexOf("=");
+        const name = eqPos > -1 ? cookie.substr(0, eqPos).trim() : cookie.trim();
+        document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+      }
+
+      alert("All cookies cleared!");
+    }
+  </script>
+</body>
+</html>

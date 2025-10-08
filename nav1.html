@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar Dropdown</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .wrapper {
+            background-color: white;
+            position: fixed;
+            width: 100%;
+            top: 0px;
+            z-index: 1000000;
+            transition: all 0.5s;
+        }
+
+        header.sticky nav {
+            height: 80px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.01), 0 6px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header.sticky .content .logo img {
+            top: 20px;
+        }
+
+
+        .wrapper i {
+            color: #1c1d3e;
+        }
+
+
+        .wrapper nav .content {
+            display: flex;
+            align-items: center;
+
+        }
+
+        .wrapper nav .content .links {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            margin: 0px;
+        }
+
+        nav {
+
+            padding: 10px;
+            position: relative;
+        }
+
+        .menu-icon {
+            display: none;
+            cursor: pointer;
+            color: rgb(0, 0, 0);
+            font-size: 24px;
+            margin-left: 10px;
+        }
+
+        .logo {
+            width: 100px;
+        }
+
+        .navbar {
+            list-style-type: none;
+
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar li {
+            display: inline-block;
+            position: relative;
+        }
+
+        .dropbtn {
+            color: rgb(0, 0, 0);
+            padding: 16px;
+            text-decoration: none;
+
+            border: none;
+            cursor: pointer;
+        }
+
+        .dropbtn:hover {
+            background: #323c4e;
+            color: #fff;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #b1b1b1;
+            min-width: 80vw;
+
+            z-index: 1;
+            top: 200%;
+            left: 50%;
+            /* Align to the center */
+            transform: translateX(-50%);
+            /* Centering via transform */
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            padding: 20px;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #fff;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .item:hover {
+            background-color: #f1f1f1;
+        }
+
+        .icon {
+            font-size: 20px;
+        }
+
+        .full-height {
+            grid-row: span 4;
+        }
+
+        .icon1 {
+
+            right: 20px;
+            bottom: 35%;
+            transition: all 0.5s;
+        }
+
+        .icon1 ul {
+            display: flex;
+            margin: 0;
+
+        }
+
+        .icon1 ul i {
+            color: #1c1d3e;
+            padding: 0 15px;
+            font-size: 18px;
+        }
+
+        .content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+
+        @media (max-width: 1024px) {
+            .dropdown-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dropdown-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .full-height {
+                grid-row: span 3;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .dropdown-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .full-height {
+                grid-row: span 2;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .content {
+                flex-direction: column;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+
+            .navbar {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: #333;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                padding: 10px 0;
+            }
+
+            .navbar.active {
+                display: flex;
+            }
+
+            .navbar li {
+                display: block;
+                text-align: center;
+                margin: 10px 0;
+            }
+
+            .dropdown-content {
+                position: absolute;
+                min-width: 60vw;
+                box-shadow: none;
+
+            }
+
+            .dropdown-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-height {
+                grid-row: unset;
+            }
+
+            .logo {
+                width: 100px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+</head>
+
+<body>
+    <header class="wrapper">
+        <nav>
+            <div class="menu-icon" onclick="toggleMenu()">☰</div>
+            <div class="content">
+                <a href="https://www.fist-o.com/">
+                    <div class="logo">
+                        <img src="./Image/Fisto logo.png" alt="Fist-o logo" title="Fist-o logo" width="100%"
+                            height="auto" loading="eager">
+                    </div>
+                </a>
+                <ul class="navbar">
+                    <li><a href="#" class="dropbtn">Home</a></li>
+                    <li><a href="#" class="dropbtn">About us</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Services</a>
+                        <div class="dropdown-content">
+                            <div class="dropdown-grid">
+                                <div class="column">
+                                    <div class="item"><i class="icon">📱</i>Text 1</div>
+                                    <div class="item"><i class="icon">💻</i>Text 2</div>
+                                    <div class="item"><i class="icon">🎨</i>Text 3</div>
+                                    <div class="item"><i class="icon">📊</i>Text 4</div>
+                                </div>
+                                <div class="column">
+                                    <div class="item"><i class="icon">🔧</i>Text 5</div>
+                                    <div class="item"><i class="icon">🚀</i>Text 6</div>
+                                    <div class="item"><i class="icon">🛠️</i>Text 7</div>
+                                    <div class="item"><i class="icon">🔍</i>Text 8</div>
+                                </div>
+                                <div class="column">
+                                    <div class="item"><i class="icon">🌍</i>Text 9</div>
+                                    <div class="item"><i class="icon">⚙️</i>Text 10</div>
+                                    <div class="item"><i class="icon">📂</i>Text 11</div>
+                                    <div class="item"><i class="icon">🗂️</i>Text 12</div>
+                                </div>
+                                <div class="column">
+                                    <div class="item"><i class="icon">📦</i>Text 13</div>
+                                    <div class="item"><i class="icon">🛒</i>Text 14</div>
+                                    <div class="item"><i class="icon">🔑</i>Text 15</div>
+                                    <div class="item"><i class="icon">📁</i>Text 16</div>
+                                </div>
+                                <div class="column full-height">
+                                    <h2>What We Offer</h2>
+                                    <p>Enabling agencies to focus on what they do best by providing a wide range of
+                                        specialized
+                                        services.</p>
+                                    <button>Get In Touch</button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="#" class="dropbtn">Portfolio</a></li>
+                    <li><a href="#" class="dropbtn">Contact us</a></li>
+                </ul>
+                <div class="icon1">
+                    <ul>
+                        <a href="https://www.facebook.com/profile.php?id=100084631685222" title="Facebook Profile"><i
+                                class="fab fa-facebook-f animate__animated animate__bounceInRight"> </i><span
+                                class="sr-only">Fist-o
+                                Facebook</span></a>
+
+                        <a href="https://www.instagram.com/nijamudeenfisto/" title="instagram"><i
+                                class="fab fa-instagram animate__animated animate__bounceInRight"></i><span
+                                class="sr-only">Fist-o
+                                instagram</span></a>
+
+                        <a href="https://www.linkedin.com/in/fisheyedesignstudios/" title="linkedin"><i
+                                class="fab fa-linkedin-in animate__animated animate__bounceInRight"></i><span
+                                class="sr-only">Fist-o
+                                linkedin</span></a>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <script>
+        function toggleMenu() {
+            const navbar = document.querySelector('.navbar');
+            navbar.classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

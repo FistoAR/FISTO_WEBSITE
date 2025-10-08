@@ -1,0 +1,430 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+:root {
+  --head-clr: #3b7cf5;
+  --font-clr: #1c1d3e;
+  --second-clr: #a09dab;
+  /*font-size: 10px;*/
+
+}
+
+html {
+  background-color: #fff;
+  overflow-x: hidden;
+
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+
+}
+
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  /* Ensures the header stays on top */
+  background-color: #fff;
+  /* Optional: set a background color for the header */
+}
+
+.blogsmain {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  margin-top: 100px;
+  /* Adjust the top margin to match the height of the header */
+}
+
+
+/*===================== blogsmain  ===============================*/
+/* ======= Home page ======= */
+.ar-vr-section {
+  height: auto;
+  width: 100%;
+  margin: auto;
+  padding-top: 120px;
+  position: relative;
+}
+
+.ar-vr-container {
+  width: 80%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ar-vr-button {
+  background-color: #f0f0ff;
+  color: #1c1c1c;
+  padding: 5px;
+  align-self: flex-start;
+  font-family: "Work Sans";
+  font-style: "Medium";
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ar-vr-content {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ar-vr-text {
+  font-size: 36px;
+  color: #181A2A;
+  margin: 0;
+  font-weight: 600;
+}
+
+.ar-vr-date-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.ar-vr-date {
+  font-size: 18px;
+  color: #3F3F41;
+  margin: 0;
+  /* Remove default margin */
+}
+
+.ar-vr-year {
+  font-size: 62px;
+  color: #5A5A5A;
+  font-weight: 700;
+  margin: 0;
+  /* Remove default margin */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+  .ar-vr-container {
+    width: 90%;
+  }
+
+  .ar-vr-text {
+    font-size: 32px;
+  }
+
+  .ar-vr-year {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 992px) {
+  .ar-vr-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ar-vr-text {
+    font-size: 28px;
+  }
+
+  .ar-vr-year {
+    font-size: 48px;
+  }
+
+  .ar-vr-date-wrapper {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 768px) {
+  .ar-vr-container {
+    width: 95%;
+    /* padding-top: 60px; */
+  }
+
+  .ar-vr-text {
+    font-size: 24px;
+  }
+
+  .ar-vr-year {
+    font-size: 40px;
+  }
+
+  .ar-vr-button {
+    font-size: 12px;
+    padding: 4px;
+  }
+}
+
+@media (max-width: 576px) {
+  .ar-vr-text {
+    font-size: 20px;
+  }
+
+  .ar-vr-year {
+    font-size: 32px;
+  }
+
+  .ar-vr-button {
+    font-size: 10px;
+    padding: 3px;
+
+  }
+}
+
+/*============================= About  ==========================*/
+
+
+
+.seminar-section p {
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  width: 100%;
+  color: #181A2A;
+  font-weight: 400;
+  align-items: center;
+  margin: auto;
+  text-align: justify;
+}
+
+.seminar-section span {
+  font-family: "Poppins", sans-serif;
+  font-style: "Regular";
+  font-size: 16px;
+  color: #181A2A;
+  font-weight: 800;
+}
+
+.seminar-section h6 {
+  font-family: "Poppins", sans-serif;
+  font-style: "Regular";
+  font-size: 16px;
+  color: #181A2A;
+  font-weight: 600;
+}
+
+
+#seminar-highlights {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  width: 80%;
+  font-family: "Poppins";
+  margin: 0 auto;
+
+  /* Initially hidden */
+}
+
+#seminar-highlights ul {
+  list-style-type: disc;
+  margin-left: 20px;
+  font-family: "Poppins";
+}
+
+
+
+.social-media img {
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.seminar-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.events-container,
+.seminar-section {
+  flex: 1 1 48%;
+}
+
+.events-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+/* Responsive stack layout on small screens */
+@media screen and (max-width: 768px) {
+  .seminar-wrapper {
+    flex-direction: column;
+  }
+
+  .events-container,
+  .seminar-section {
+    flex: 1 1 100%;
+
+  }
+
+  .seminar-section p {
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+  }
+}
+
+@media screen and (min-width: 1000px) and (max-width: 1200px) {
+
+
+  .seminar-section p {
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+  }
+}
+
+@media screen and (min-width: 1600px) and (max-width: 3000px) {
+
+
+  .seminar-section p {
+    font-family: "Poppins", sans-serif;
+    font-size: 25px;
+  }
+
+  #seminar-highlights  ul li{
+    font-family: "Poppins", sans-serif;
+    font-size: 25px;
+  }
+}
+
+/*====================== new image grid  ==================*/
+
+
+
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  justify-items: center;
+  width: 35vw;
+}
+
+.image-grid img {
+  width: 80%;
+  height: auto;
+  display: block;
+}
+
+.top-image {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.bottom-images {
+  grid-column: 1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 80%;
+}
+
+.bottom-images img {
+  width: 100%;
+  height: auto;
+  padding: 5px;
+}
+
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  /* Centers the icons horizontally */
+  align-items: center;
+  /* Centers the icons vertically */
+  gap: 10px;
+  /* Space between icons, adjust as needed */
+}
+
+.social-icons a {
+  color: #000;
+  /* Adjust color as needed */
+  text-decoration: none;
+  /* Removes underline from links */
+}
+
+.social-icons i {
+  font-size: 16px;
+  /* Adjust size of icons as needed */
+}
+
+/* Optional: Add responsive design */
+@media screen and (max-width: 600px) {
+  .social-icons i {
+    font-size: 20px;
+    /* Smaller size on smaller screens */
+  }
+}
+
+.seminar-wrapper {
+  display: flex;
+  justify-content: space-between;
+  width: 80%;
+  margin: 0 auto;
+  gap: 30px;
+  padding: 20px;
+  flex-wrap: wrap;
+  /* allows stacking on smaller screens */
+}
+
+.events-container {
+  flex: 1 1 50%;
+  width: 20%;
+  margin: 0 auto;
+}
+
+.seminar-section {
+  flex: 1 1 40%;
+  width: 100%;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+#seminar-highlights {
+  padding: 1%;
+  width: 80%;
+  font-family: "Poppins";
+  margin: 0px auto;
+}
+
+/* Responsive Adjustments */
+@media screen and (max-width: 992px) {
+  .seminar-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .events-container,
+  .seminar-section {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,3418 @@
+
+@font-face {
+  font-family: 'Futura';
+  src: url('Font/futuraMediumBT.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  view-transition-name: root;
+}
+* {
+
+  margin: 0;
+  padding: 0;
+
+}
+html{ 
+  overflow: hidden;
+  display: block;
+
+}
+
+body{
+  width: 100%;
+  height: 100%;
+  background-color: #ececec;
+  font-family: 'Futura', sans-serif;
+  overflow: hidden;
+  margin: 0px;
+  
+}
+
+/**********************************menu*****************************/
+.menu{
+  position: fixed;
+  width: 100%;
+  top: 0px;
+  z-index: 10;
+  transition: all 0.5s;
+  background-color: #8181812d;
+}
+
+.menu h1{
+  font-size: 1.5vw;
+  position: absolute;
+  left: 41%;
+  top:25%;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+}
+
+
+.logo{
+  width: 9%;
+  float: left;
+  padding: 0.7%;
+
+}
+
+.logo img{
+  width: 80%;
+
+}
+
+/********************************** flippage  *****************************/
+
+
+/********************************** canvas  *****************************/
+
+
+#canvas{
+  width: 100%;
+  height: 100vh;
+  top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    position: absolute;
+    perspective: 1200px;
+    
+  }
+ 
+  /********************************** pagebook  *****************************/
+
+#flip{
+
+  min-width: 850px;
+  height: 550px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  position: absolute;
+  padding-bottom: 100px;
+
+}
+
+  /********************************** loader  *****************************/
+
+ 
+
+.no-js #loader { display: none;  }
+.js #loader { display: block; position: absolute; left: 100px; top: 0; }
+.se-pre-con {
+	position: fixed;
+	left: 0px;
+	top: 0px;
+	width: 100%;
+	height: 100%;
+	z-index: 9999;
+	background: url(images/front.gif) center no-repeat #fff;}
+
+ 
+  /********************************** flipbook  *****************************/
+
+
+#flipbook {
+  width: 850px;
+  height: 600px;
+  margin: 32px 32px 32px;
+  position: relative;
+  top: 0px;
+  left: 0px;
+  transform: translate3d(0px, 0px, 0px);  
+  z-index: 10000; 
+}
+
+#flipbook .shadow{
+-webkit-transition: -webkit-box-shadow 0.5s;
+	-moz-transition: -moz-box-shadow 0.5s;
+	-o-transition: -webkit-box-shadow 0.5s;
+	-ms-transition: -ms-box-shadow 0.5s;
+  box-shadow: 2px 2px 15px -2px rgba(0,0,0,0.2);
+
+}
+
+
+#flipbook .hard {
+  background: #ccc !important;
+  color: #333;
+  -webkit-box-shadow: inset 0 0 5px #666;
+  -moz-box-shadow: inset 0 0 5px #666;
+  -o-box-shadow: inset 0 0 5px #666;
+  -ms-box-shadow: inset 0 0 5px #666;
+  box-shadow: inset 0 0 5px #666;
+  font-weight: bold;
+  box-shadow: 6.2px 12.3px 12.3px hsl(0deg 0% 0% / 0.31); 
+}
+
+
+
+
+
+#flipbook  .page-wrapper{
+	-webkit-perspective:2000px;
+	-moz-perspective: 2000px;
+	-ms-perspective: 2000px;
+	perspective: 2000px;
+  
+}
+
+
+
+
+#flipbook .odd {
+  background: -webkit-gradient(linear, right top, left top, color-stop(0.95, #FFF), color-stop(1, #DADADA));
+  background-image: -webkit-linear-gradient(right, #FFF 95%, #C4C4C4 100%);
+  background-image: -moz-linear-gradient(right, #FFF 95%, #C4C4C4 100%);
+  background-image: -ms-linear-gradient(right, #FFF 95%, #C4C4C4 100%);
+  background-image: -o-linear-gradient(right, #FFF 95%, #C4C4C4 100%);
+  background-image: linear-gradient(right, #FFF 95%, #C4C4C4 100%);
+  -webkit-box-shadow: inset 0 0 5px #666;
+  -moz-box-shadow: inset 0 0 5px #666;
+  -o-box-shadow: inset 0 0 5px #666;
+  -ms-box-shadow: inset 0 0 5px #666;
+  box-shadow: 6.2px 12.3px 12.3px hsl(0deg 0% 0% / 0.31); 
+
+}
+
+#flipbook .even {
+
+  background: -webkit-gradient(linear, left top, right top, color-stop(0.95, #fff), color-stop(1, #dadada));
+  background-image: -webkit-linear-gradient(left, #fff 95%, #dadada 100%);
+  background-image: -moz-linear-gradient(left, #fff 95%, #dadada 100%);
+  background-image: -ms-linear-gradient(left, #fff 95%, #dadada 100%);
+  background-image: -o-linear-gradient(left, #fff 95%, #dadada 100%);
+  background-image: linear-gradient(left, #fff 95%, #dadada 100%);
+  -webkit-box-shadow: inset 0 0 5px #666;
+  -moz-box-shadow: inset 0 0 5px #666;
+  -o-box-shadow: inset 0 0 5px #666;
+  -ms-box-shadow: inset 0 0 5px #666;
+  box-shadow: 6.2px 12.3px 12.3px hsl(0deg 0% 0% / 0.31); 
+
+
+ }
+
+
+/************************************* Hard Page ******************************************************/
+
+.hard_1 img{
+  width: 100%;
+  height: 100%;
+  position:absolute;
+}
+
+.hard_1  h3{
+  position:absolute;
+  background-color: #fcea0c;
+  font-family: 'Futura', sans-serif;
+  left:5%;
+  top:3%;
+  font-size:17px;
+ 
+
+}
+
+.hard_1  h1{
+  left:5%;
+  top:7%;
+  position:absolute;
+  font-family: 'Futura', sans-serif;
+  font-size:25px;
+  color: white;
+  font-weight: normal;
+
+}
+
+.hard_1  h2{
+  left:5%;
+  top:12%;
+  position:absolute;
+  background-color: #fcea0c;
+  font-family: 'Futura', sans-serif;
+  font-size:25px;
+  font-weight: normal;
+
+}
+
+.bottom1 {
+  position: absolute;
+    margin: auto;
+    padding: auto;
+  width: 60%;
+  bottom: 1%;
+  right: 2%;
+  text-decoration: none;
+  
+}
+
+
+.bottom1 h5{
+  float: right;
+  color: #ffffff;
+  font-family: 'Futura', sans-serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+}
+
+   /*******************hard_2 *****************/
+
+
+.hard_2  img{
+  width: 100%;
+  height: 100%;
+  position:absolute;
+}
+
+.hard_2 .hard-2text{
+  position: absolute;
+  margin: auto;
+  padding: auto;
+  width: 73%;
+  top:20%;
+  left:10%;
+}
+
+.hard_2 .hard-2text h1{
+  color: #adadad7a;
+  font-size: 28px;
+
+  font-family: 'Futura', sans-serif;
+}
+
+.hard_2 .hard-2text h2{
+  color: #adadad7a;
+  font-size: 16px; 
+  font-family: 'Futura', sans-serif;
+}
+
+.hard_2 .hard-2text p{
+
+  color: #adadad7a;
+  font-family: 'Futura', sans-serif;
+  font-size: 12px;
+}
+
+.bottom {
+  position: absolute;
+  margin: auto;
+  padding: auto;
+  width: 60%;
+  bottom: 2%;
+  left:15%;
+  text-decoration: none;
+}
+
+.bottom h2{
+  position: absolute;
+  left:40%;
+  bottom: 2%;
+  text-align: center;
+  color: #adadad7a;
+    font-family: 'Futura', sans-serif;
+    font-size: 12px;
+  }
+  
+.bottom h4{
+  float: left;
+  color:  #fff;
+  font-family: 'Futura', sans-serif;
+  font-size: 12px;
+}
+
+.bottom h5{
+  float: right;
+  color:  #fff;
+  font-family: 'Futura', sans-serif;
+  font-size: 12px;
+}
+
+.hard_2 .hard-2text h1:hover {
+  color: #fff;
+}
+
+.hard_2 .hard-2text h2:hover {
+  color: #fff;
+}
+.hard_2 .hard-2text p:hover {
+  color: #fff;
+}
+
+
+.bottom h3:hover {
+  color: #fff;
+}
+
+.bottom h2:hover {
+  color: #fff;
+}
+
+
+
+
+
+/*************************************  Page1 ******************************************************/
+
+
+.page1 h1{
+  position:absolute;
+  left:10%;
+  top:3%;
+  font-size: 35px;
+  font-family: 'Futura', sans-serif;
+  color: #494949;
+  
+}
+.page1 h2{
+  position:absolute;
+  top:8%;
+  left:10%;
+  font-size: 50px;
+  color: #494949;
+  font-family: 'Futura', sans-serif;
+}
+
+.page1 p{
+  position:absolute;
+  top:23%;
+  left:10%;
+  width: 80%;
+  font-size: 14px;
+  font-family: 'Futura', sans-serif;
+  color: #878686;
+  text-align: justify;
+}
+
+
+
+
+
+.page1  h4{
+  position:absolute;
+  top:38%;
+  left:10%;
+ font-size: 22px;
+  font-family: 'Futura', sans-serif;
+  color: #b0b0b0;
+}
+
+
+.page1 .page1_1 p{
+  position:absolute;
+  font-size: 17px;
+  font-family: 'Futura', sans-serif;
+  color: #2fc2ff;
+}
+
+.page1 .page1_1{
+  position:absolute;
+  top:48%;
+  width: 100%;
+  height: 30vh;
+}
+
+.page1_1 ul {
+  list-style: none; 
+  background-color: transparent; 
+}
+
+.page1_1 li {
+  position:relative;
+  font-size: 19px;
+  padding-left: 10%;
+  font-family: 'Futura', sans-serif;
+  color: #00b7f0;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+
+
+}
+
+.page1_1 li:hover {
+  background-color: #C4C4C4;
+  border-radius: 5px;
+
+
+}
+
+.bottom2 {
+  position: absolute;
+  margin: auto;
+  padding: auto;
+  width: 60%;
+  bottom: 2%;
+  left:15%;
+  text-decoration: none;
+}
+
+.bottom2 h4{
+  float: left;
+  color: #000000;
+  font-family: 'Futura', sans-serif;
+  font-size: 12px;
+}
+
+.bottom2 h5{
+  float: right;
+  color: #000000;
+  font-family: 'Futura', sans-serif;
+  font-size: 12px;
+}
+
+
+/*************************************  Page2 ******************************************************/
+.page2 h1{
+  position:absolute;
+  left:10%;
+  top:3%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #494949;
+  font-weight: 900;
+  
+}
+.page2 h2{
+  position:absolute;
+  top:8%;
+  left:10%;
+  font-size: 35px;
+  color: #494949;
+  font-weight: 500;
+  font-family: 'Futura', sans-serif;
+}
+
+.page2 p{
+  position:absolute;
+  top:20%;
+  left:10%;
+  width: 80%;
+  font-size: 14px;
+  font-family: 'Futura', sans-serif;
+  color: #878686;
+  text-align: justify;
+}
+
+.page2_1 ul {
+  list-style: none; 
+  background-color: transparent; 
+}
+.page2 .page2_1{
+  position:absolute;
+  top:25%;
+  width: 100%;
+  height: 30vh;
+}
+
+
+.page2_1 li {
+  position:relative;
+  font-size: 12px;
+  padding-left: 10%;
+  font-family: 'Futura', sans-serif;
+  color:  #b0b0b0;
+  font-weight: bold;
+  padding-top: 1%;
+   padding-bottom: 1%;
+   cursor: pointer;
+
+}
+
+.page2_1 li:hover {
+  background-color: #C4C4C4;
+  border-radius: 5px;
+}
+
+.page2_1 ul li:clicked {
+  background-color: #00b7f0;
+  border-radius: 5px;
+}
+
+.page2_1 ul li.active {
+  background-color: #00b7f0;
+  color: white;
+  border-radius: 5px; /* Change this to your desired background color */
+}
+
+.page2_1img{
+width:80%;
+position: absolute;
+bottom: 15%;
+left: 10%;
+
+}
+
+.page2_1img img{
+  width: 100%;
+}
+
+
+/*************************************  Page3 ******************************************************/
+.page3content img{
+  width: 100%;
+  height: 100%;
+  position:absolute;
+}
+
+
+     /*******page3_1******/
+#page3img1{
+  width: 65%;
+  position: absolute;
+  top: 50%;
+  left: 45%;
+  transform: translate(-50%,-50%);
+  z-index: 2;
+}
+
+
+#page3img1 img{ 
+  width: 50%; 
+  height: auto;
+  left: 15%;
+  position: relative;
+   
+}
+
+
+#page3img1 h1{
+  padding-top: 5%;
+  font-size: 27px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+}
+
+#page3img1 p{
+  font-size: 10px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  text-align: left ;
+}
+
+  /*******page3_2******/
+  #page3img2{
+    width: 65%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  
+  }
+  
+  
+  #page3img2 img{ 
+    width: 50%; 
+    height: auto;
+    left: 15%;
+    position: relative;
+     
+  }
+  
+  
+  #page3img2 h1{
+    padding-top: 5%;
+    font-size: 27px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  }
+  
+  #page3img2 p{
+    font-size: 10px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+    text-align: left ;
+  }
+
+  /*******page3_3******/
+
+  #page3img3{
+    width: 70%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  }
+  
+  #page3img3 img{ 
+    width: 50%; 
+    height: auto;
+    left: 15%;
+    position: relative;
+  }
+  
+  
+  #page3img3 h1{
+    padding-top: 5%;
+    font-size: 27px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  }
+  
+  #page3img3 p{
+    font-size: 10px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  }
+
+  
+  /*******page3_4******/
+
+  #page3img4{
+    width: 70%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  }
+  
+  #page3img4 img{ 
+    width: 50%; 
+    height: auto;
+    left: 15%;
+    position: relative;
+  }
+  
+  
+  #page3img4 h1{
+    padding-top: 5%;
+    font-size: 27px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  }
+  
+  #page3img4 p{
+    font-size: 10px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  }
+   /*******page3_5******/
+
+   #page3img5{
+    width: 70%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  
+  }
+  
+  #page3img5 img{ 
+    width: 50%; 
+    height: auto;
+    left: 15%;
+    position: relative;
+  }
+  
+  
+  #page3img5 h1{
+    padding-top: 5%;
+    font-size: 27px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  }
+  
+  #page3img5 p{
+    font-size: 10px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  }
+
+  /*******page3_6******/
+
+  #page3img6{
+    width: 70%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  }
+  
+  #page3img6 img{ 
+    width: 50%; 
+    height: auto;
+    left: 15%;
+    position: relative;
+  }
+  
+  
+  #page3img6 h1{
+    padding-top: 5%;
+    font-size: 27px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  }
+  
+  #page3img6 p{
+    font-size: 10px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  }
+
+  /*******page3_7******/
+
+  #page3img7{
+    width: 70%;
+  position: absolute;
+  top: 50%;
+  left: 45%;
+  transform: translate(-50%,-50%);
+    }
+  
+  #page3img7 img{ 
+    width: 50%; 
+    height: auto;
+    left: 15%;
+    position: relative;
+  }
+  
+  
+  #page3img7 h1{
+    padding-top: 5%;
+    font-size: 27px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  }
+  
+  #page3img7 p{
+    font-size: 10px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  }
+
+  /*******page3_8******/
+
+  #page3img8{
+    width: 70%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  }
+  
+  #page3img8 img{ 
+    width: 50%; 
+    height: auto;
+    left: 15%;
+    position: relative;
+  }
+  
+  
+  #page3img8 h1{
+    padding-top: 5%;
+    font-size: 27px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  }
+  
+  #page3img8 p{
+    font-size: 10px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  }
+
+  /*******page3_9******/
+
+  #page3img9{
+    width: 70%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  }
+  
+  #page3img9 img{ 
+    width: 50%; 
+    height: auto;
+    left: 15%;
+    position: relative;
+  }
+  
+  
+  #page3img9 h1{
+    padding-top: 5%;
+    font-size: 27px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  }
+  
+  #page3img9 p{
+    font-size: 10px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  }
+
+   /*******page3_10******/
+
+   #page3img10{
+    width: 70%;
+  position: absolute;
+  top: 50%;
+  left: 45%;
+  transform: translate(-50%,-50%);
+  z-index: -1;
+  }
+  
+  
+  #page3img10 img{ 
+    width: 50%; 
+    height: auto;
+    left: 15%;
+    position: relative;
+  }
+  
+  
+  #page3img10 h1{
+    padding-top: 5%;
+    font-size: 27px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  }
+  
+  #page3img10 p{
+    font-size: 10px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  }
+
+
+
+.d-none {
+  display: none;
+}
+/*************************************  Page4 ******************************************************/
+.page4 h1{
+
+  position:absolute;
+  left:10%;
+  top:3%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #494949;
+  font-weight: 900;
+  
+}
+.page4 h2{
+  position:absolute;
+  top:8%;
+  left:10%;
+  font-size: 35px;
+  color: #494949;
+  font-weight: 500;
+  font-family: 'Futura', sans-serif;
+}
+
+.page4 p{
+  position:absolute;
+  top:20%;
+  left:10%;
+  width: 80%;
+  font-size: 14px;
+  font-family: 'Futura', sans-serif;
+  color: #878686;
+  text-align: justify;
+}
+
+.page4_1 ul {
+  list-style: none; 
+  background-color: transparent; 
+}
+.page4 .page4_1{
+  position:absolute;
+  top:25%;
+  width: 100%;
+  height: 30vh;
+}
+
+
+.page4_1 li {
+  position:relative;
+  font-size: 12px;
+  padding-left: 10%;
+  font-family: 'Futura', sans-serif;
+  color:  #b0b0b0;
+  font-weight: bold;
+  padding-top: 1%;
+   padding-bottom: 1%;
+   cursor: pointer;
+   text-transform: uppercase;
+
+}
+
+.page4_1 li:hover {
+  background-color: #C4C4C4;
+  border-radius: 5px;
+}
+
+.page4_1 ul li:clicked {
+  background-color: #00b7f0;
+  border-radius: 5px;
+}
+
+.page4_1img{
+width:80%;
+position: absolute;
+bottom: 0;
+left: 10%;
+height: 15vh;
+}
+
+.page4_1img img{
+  width: 100%;
+}
+
+.page4_1 ul li.active {
+  background-color: #00b7f0;
+color: white;
+  border-radius: 5px; /* Change this to your desired background color */
+}
+
+
+  /*************************************  Page5 ******************************************************/
+.page5content img{
+  width: 100%;
+  height: 100%;
+  position:absolute;
+}
+
+
+          /*******page3_1******/
+#page5img1{
+  width: 65%;
+  position: absolute;
+  top: 50%;
+  left: 45%;
+  transform: translate(-50%,-50%);
+  z-index: 2;
+}
+
+
+#page5img1 img{ 
+  width: 50%; 
+  height: auto;
+  left: 15%;
+  position: relative;
+   
+}
+
+
+#page5img1 h1{
+  padding-top: 5%;
+  font-size: 27px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+}
+
+#page5img1 p{
+  font-size: 10px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  text-align: left ;
+}
+  /*******page3_2******/
+
+  #page5img2{
+    width: 65%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  
+
+}
+
+#page5img2 img{ 
+  width: 50%;
+  height: auto;
+  left: 15%;
+  position:relative;
+}
+
+
+
+#page5img2 h1{
+  padding-top: 5%;
+  font-size: 27px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+}
+
+#page5img2 p{
+  font-size: 10px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  text-align: left ;
+}
+
+
+  /*******page3_3******/
+
+  #page5img3{
+    width: 65%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  
+   
+    
+  
+  }
+  
+  #page5img3 img{ 
+    width: 50%;
+    height: auto;
+    left: 15%;
+    position:relative;
+  }
+  
+  
+  #page5img3 h1{
+    padding-top: 5%;
+    font-size: 27px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  }
+  
+  #page5img3 p{
+    font-size: 10px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+    text-align: left ;
+  }
+
+  
+  /*******page3_4******/
+
+  #page5img4{
+    width: 65%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  
+  
+  }
+  
+  #page5img4 img{ 
+    width: 50%;
+    height: auto;
+    left: 15%;
+    position:relative;
+  }
+  
+  
+  #page5img4 h1{
+    padding-top: 5%;
+    font-size: 27px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  }
+  
+  #page5img4 p{
+    font-size: 10px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  text-align: left ;
+  }
+   /*******page3_5******/
+
+   #page5img5{
+    width: 65%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  
+  
+  }
+  
+  #page5img5 img{ 
+    width: 50%;
+    height: auto;
+    left: 15%;
+    position:relative;
+  }
+  
+  
+  #page5img5 h1{
+    padding-top: 5%;
+    font-size: 27px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  }
+  
+  #page5img5 p{
+    font-size: 10px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  text-align: left ;
+  }
+
+  /*******page3_6******/
+
+  #page5img6{
+    width: 65%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  
+  
+  }
+  
+  #page5img6 img{ 
+    width: 50%;
+    height: auto;
+    left: 15%;
+    position:relative;
+  }
+  
+  
+  #page5img6 h1{
+    padding-top: 5%;
+    font-size: 27px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  
+  }
+  
+  #page5img6 p{
+    font-size: 10px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  text-align: left ;
+  }
+
+  /*******page3_7******/
+
+  #page5img7{
+    width: 65%;
+  position: absolute;
+  top: 50%;
+  left: 45%;
+  transform: translate(-50%,-50%);
+  
+   
+  
+  }
+  
+  #page5img7 img{ 
+    width: 50%;
+    height: auto;
+    left:15%;
+    position:relative;
+  }
+  
+  
+  #page5img7 h1{
+    padding-top: 5%;
+    font-size: 27px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  }
+  
+  #page5img7 p{
+    font-size: 10px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  text-align: left ;
+  }
+
+  /*******page3_8******/
+
+  #page5img8{
+    width: 65%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  
+  }
+  
+  #page5img8 img{ 
+    width: 50%;
+    height: auto;
+    left:15%;
+    position:relative;
+  }
+  
+  
+  #page5img8 h1{
+    padding-top: 5%;
+    font-size: 27px;
+    font-family: 'Futura', sans-serif;
+    color: #ffffff;
+    font-weight: 100;
+    text-transform: uppercase;
+  }
+  
+  #page5img8 p{
+    font-size: 10px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  text-align: left ;
+  }
+
+  /*******page3_9******/
+
+  #page5img9{
+    width: 65%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+  
+  
+  }
+  
+  #page5img9 img{ 
+    width: 50%;
+    height: auto;
+    left:15%;
+    position:relative;
+  }
+  
+  
+  #page5img9 h1{
+    padding-top: 5%;
+    font-size: 27px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  }
+  
+  #page5img9 p{
+    font-size: 10px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  text-align: left ;
+  }
+
+   /*******page3_10******/
+
+   #page5img10{
+    width: 65%;
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%,-50%);
+    z-index: -1;
+  }
+  
+  #page5img10 img{ 
+    width: 50%;
+    height: auto;
+    left:15%;
+    position:relative;
+  } 
+  
+  
+  #page5img10 h1{
+    padding-top: 5%;
+    font-size: 27px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  }
+  
+  #page5img10 p{
+    font-size: 10px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 100;
+  text-transform: uppercase;
+  text-align: left ;
+  }
+  /*****************************************  page 6 ********************************************/
+ 
+  /*
+  .page6tras{
+    height: 100%;
+    width: 100%;
+  position: absolute;
+  }
+  .page6tras img{
+    height: 100%;
+    width: 100%;
+  position: absolute;
+  }
+
+  .page6tras h1{
+    z-index: 1;
+    position:absolute;
+    left:10%;
+    top:1%;
+    font-size: 30px;
+    font-family: 'Futura', sans-serif;
+    color: #494949;
+    font-weight: 900;
+    
+  }
+  .page6tras h2{
+    position:absolute;
+    top:6%;
+    z-index: 1;
+    left:10%;
+    font-size: 35px;
+    color: #494949;
+    font-weight: 500;
+    font-family: 'Futura', sans-serif;
+    text-transform: uppercase;
+  }
+
+.page6img{
+  position:absolute;
+  width:80%;
+  height: 40vh;
+  top:35%;
+ left:1% ;
+}
+
+*/
+
+
+/******************************* page6 **********************************/
+.page6{
+  width: 100%;
+  position: absolute;
+  height: 100%;
+}
+.page6 h1{
+  position:absolute;
+  left:10%;
+  top:3%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #494949;
+  text-transform: uppercase;
+  font-weight: 900;
+  
+}
+
+.pag6img{
+  position: absolute;
+  top:10%;
+  left: 10%;
+  right: 10%;
+}
+
+.pag6img img{
+  width: 100%;
+
+}
+.page6 h2{
+  position:absolute;
+  top:48%;
+  left:25%;
+  font-size: 25px;
+  color: #494949;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+}
+
+
+
+.page6text1{
+  position:absolute;
+  top:55%;
+  left:7%;
+  width: 90%;
+}
+
+.page6 .page6text1 h3{
+  font-size: 15px;
+  color: #494949;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+
+}
+
+
+.page6 .page6text1 p{
+  position: absolute;
+  left: 5%;
+
+  text-align: justify;
+  font-size: 14px;
+  color: #494949;
+  font-family: 'Futura', sans-serif;
+}
+.page6text2{
+  position:absolute;
+  top:75%;
+  left:7%;
+  width: 90%;
+}
+
+.page6 .page6text2 p{
+
+  position: absolute;
+  left: 5%;
+  text-align: justify;
+  font-size: 14px;
+  color: #494949;
+  font-family: 'Futura', sans-serif;
+}
+
+
+.page6 .page6text2 h4{
+  font-size: 15px;
+  color: #494949;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+}
+
+/*
+.page6 img{
+  width: 100%;
+
+}
+
+.Hotspot {
+  background: #fff;
+  border-radius: 32px;
+  border: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+  cursor: pointer;
+  height: 24px;
+  padding: 8px;
+  position: relative;
+  transition: opacity 0.3s;
+  width: 24px;
+}
+
+
+.Hotspot:not([data-visible]) {
+  background: transparent;
+  border: 4px solid #fff;
+  box-shadow: none;
+  height: 32px;
+  pointer-events: none;
+  width: 32px;
+}
+
+.Hotspot:focus {
+  border: 4px solid rgb(0, 128, 200);
+  height: 32px;
+  outline: none;
+  width: 32px;
+}
+
+
+.Hotspot > * {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+
+.HotspotAnnotation{
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  color: rgba(0, 0, 0, 0.8);
+  display: block;
+  font-family: Futura, Helvetica Neue, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  left: calc(100% + 1em);
+  max-width: 250px;
+  overflow-wrap: break-word;
+  padding: 0.5em 1em;
+  position: absolute;
+  top: 60%;
+  width: max-content;
+}
+
+.Hotspot:not([data-visible]) > * {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(-50% + 4px));
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+model-viewer{
+  top:30%;
+  width: 90%;
+  position: absolute;
+  left: 5%;
+}
+
+.btn{
+  width: 80%;
+  height: 3vh;
+  position: absolute;
+top: 60%; 
+left: 23%;   
+}
+
+#play {
+  position: absolute;
+  background-color: #ee2b2b;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  position: absolute;
+
+}
+
+#Stop {
+  position: absolute;
+  background-color: #ee2b2b;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  position: absolute;
+  left: 25%;
+}
+
+#Stop_1 {
+  position: absolute;
+  background-color: #ee2b2b;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  position: absolute;
+  left: 50%;}
+
+#ht1{
+  display: none;
+  font-family: 'Futura', sans-serif;
+
+}
+#ht2{
+  display: none;
+}
+#ht3{
+  display: none;
+}
+#ht4{
+  display: none;
+}
+#ht5{
+  display: none;
+}
+
+
+.page6 .page6text{
+  position: absolute;
+  font-family: 'Futura', sans-serif;
+  bottom: 23%;
+  left: 10%;
+  width: 80%;
+}
+
+
+.page6  .page6text p{
+  position:absolute;
+  font-size: 15px;
+  color: #000000;
+  text-transform: capitalize;
+  font-weight: 500;
+  font-family: 'Futura', sans-serif;
+}
+*/
+  /*****************************************  page7 ********************************************/
+
+
+.page7{
+  width: 100%;
+  position: absolute;
+  height: 100%;
+  background-color: #00b7f0;
+}
+.page7 img{
+  width: 100%;
+  height: 100%;
+  position:absolute;
+}
+.page7 h1{
+  position:absolute;
+  left:10%;
+  top:5%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.page7 h2{
+  position:absolute;
+  left:10%;
+  top:25%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+
+
+
+.page7img{
+  position: absolute;
+  top: 35%;
+  width: 100%;
+  left: 7%;
+}
+
+/* Float four columns side by side */
+.page7img .column {
+  float: left;
+  width: 25%;
+  padding:5px 5px;
+}
+
+/* Remove extra left and right margins, due to padding */
+.page7img .row {
+position: relative;
+  margin: 0px -5px;
+}
+
+/* Clear floats after the columns */
+.page7img .row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Style the counter cards */
+.page7img .card {
+  padding: 10px;
+  text-align: center;
+  position: relative;
+
+}
+
+.page7img .card  img{
+  width:50%;
+position: relative;
+}
+
+.page7img .card  p{
+  font-size: 8px;
+  color: white;
+  text-transform: uppercase;
+  width: 100%;
+  font-family: 'Futura', sans-serif;
+}
+
+  /*****************************************  page8 ********************************************/
+
+
+.page8{
+  width: 100%;
+  position: absolute;
+  height: 100%;
+  overflow:hidden ;
+}
+
+.page8 h1{
+  position:absolute;
+  left:10%;
+  top:3%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  text-transform: uppercase;
+  font-weight: 900;
+  z-index: 2;
+  
+}
+.page8 h2{
+  position:absolute;
+  top:8%;
+  left:10%;
+  font-size: 30px;
+  color: #ffffff;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+  z-index: 2;
+}
+
+.page8 h3{
+  position:absolute;
+  top:15%;
+  left:10%;
+  font-size: 10px;
+  color: #ffffff;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+  z-index: 2;
+}
+
+video{
+  width: 100%;
+  position: absolute;
+  overflow:hidden ;
+ 
+}
+
+
+.page8video img{
+  position: absolute;
+  width: 100%;
+}
+
+.page8 p{
+  position:absolute;
+  text-align: center;
+  width: 80%;
+  bottom:25%;
+  left:10%;
+  font-size: 15px;
+  color: #494949;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+}
+
+
+.page9{
+  width: 100%;
+  position: absolute;
+  height: 100%;
+
+  overflow:hidden ;
+
+}
+#btn1{
+  position: absolute;
+  right:-2%;
+bottom: 5%;
+  z-index: 2;
+  background-color:transparent;
+  border: transparent;
+
+}
+
+#btn1 img{ 
+ 
+  width: 80%;
+}
+#btn2{
+  position: absolute;
+  left:-1%;
+bottom: 5%;
+  z-index: 2;
+  background-color:transparent;
+  border: transparent;
+
+}
+
+#btn2 img{
+  width: 80%;
+}
+
+  /*****************************************  page10  ********************************************/
+
+.page10{
+  width: 100%;
+  position: absolute;
+  height: 100%;
+
+}
+
+.page10 h1{
+  position:absolute;
+  left:10%;
+  top:4%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #000000;
+  text-transform: uppercase;
+  font-weight: 900;
+
+  
+}
+.page10 h2{
+  position:absolute;
+  top:11%;
+  left:10%;
+  font-size: 25px;
+  color: #000000;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+ 
+}
+
+.page10 img{
+  width: 75%;
+  position: absolute;
+  top:20%;
+  left: 10%;
+}
+
+
+.page10benefits{
+  position: absolute;
+  top: 55%;
+  width: 100%;
+  background-color: #8888883f;
+}
+
+.page10 h3{
+  position:absolute;
+  top:45%;
+  left:30%;
+  font-size: 15px;
+  color: #000000;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+}
+
+.page10 h3{
+  position:absolute;
+  top:50%;
+  left:30%;
+  font-size: 15px;
+  color: #000000;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+}
+
+
+.page10 h5{
+  width: 90%;
+  position:absolute;
+ bottom: 15%;
+  left:5%;
+    font-size: 11px;
+    text-transform: capitalize;
+  text-align: justify;
+  font-weight: 500;
+    font-family: 'Futura', sans-serif;
+}
+
+/* Float four columns side by side */
+.page10benefits .column {
+  float: left;
+  width: 23%;
+  padding:1px 1px;
+}
+
+/* Remove extra left and right margins, due to padding */
+.page10benefits .row {
+position: relative;
+  margin: 0px 15px;
+}
+
+/* Clear floats after the columns */
+.page10benefits .row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Style the counter cards */
+.page10benefits .card {
+  padding: 3px;
+  text-align: center;
+  position: relative;
+
+}
+
+.page10benefits .card  img{
+  width:60%;
+position: relative;
+}
+
+.page10benefits .card  p{
+  font-size: 8px;
+  color: rgb(0, 0, 0);
+  text-transform: uppercase;
+  width: 100%;
+  text-align: center;
+  font-family: 'Futura', sans-serif;
+}
+
+
+  /*****************************************  page10  ********************************************/
+
+  .page11{
+    width: 100%;
+    position: absolute;
+    height: 100%;
+  
+  }
+  
+  .page11 h1{
+    position:absolute;
+    left:10%;
+    top:4%;
+    font-size: 30px;
+    font-family: 'Futura', sans-serif;
+    color: #000000;
+    text-transform: uppercase;
+    font-weight: 900;
+  
+  }
+
+  .page11 h2{
+    position:absolute;
+    left:32%;
+    top:32%;
+    font-size: 15px;
+    font-family: 'Futura', sans-serif;
+    color: #000000;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 800;
+  
+  }
+  .page11first{
+    position: absolute;
+    top: 16%;
+    width: 95%;
+    left: 5%;
+  }
+
+
+.page11first .column1 {
+  float: left;
+  width: 35%;
+  padding: 10px; 
+}
+
+
+.page11first .column1 img{
+  width: 100%;
+}
+.page11first .column2 {
+  float: left;
+  width: 50%;
+  padding: 10px; 
+}
+.page11first .column2 p{
+  text-align: justify;
+  font-size: 11px;
+  text-transform: capitalize;
+  font-weight: 500;
+  font-family: 'Futura', sans-serif;
+}
+.page11first .row1:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.page11second{
+  position: absolute;
+  top:35%;
+  width: 95%;
+  left: 15%;
+}
+
+
+.page11second .column1 {
+float: left;
+width: 25%;
+padding: 5px; 
+} 
+
+
+.page11second .column1 img{
+width: 40%;
+
+}
+
+.page11second .column1 p{
+font-size: 8px;
+text-align: center;
+width: 20%;
+text-transform: uppercase;
+font-weight: 500;
+font-family: 'Futura', sans-serif;
+}
+
+.page11second .row1:after {
+content: "";
+display: table;
+clear: both;
+}
+
+
+
+.page11third{
+  position:absolute;
+  top:60%;
+  width: 100%;
+  background-color: #49494922;
+}
+
+.page11third h3{
+  position:absolute;
+    left:32%;
+    top:2%;
+    font-size: 15px;
+    font-family: 'Futura', sans-serif;
+    color: #000000;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+
+.page11third .image-container {
+  position:relative;
+  display: inline-block;
+}
+
+.page11third .image-container  img {
+  max-width: 100%;
+  height: auto;
+}
+
+.page11third .image-container  .box-loader {
+  position: absolute;
+  top: 0;
+  left:50%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.page11third .image-container  .box {
+  width: 50px;
+  height: 50px;
+  background-color: #3498db;
+  animation: loader 2s infinite ease-in-out;
+}
+
+.page11third .load_1{
+  position: absolute;
+  top:20%;
+  left:32.5%;
+}
+
+.page11third .load_2{
+  position: absolute;
+  top:20%;
+  left:51%;
+}
+
+.page11third .load_3{
+  position: absolute;
+  top:20%;
+  left:69%;
+}
+
+
+.page11third .load_4{
+  position: absolute;
+  top:65%;
+  left:32.5%;
+}
+
+.page11third .load_5{
+  position: absolute;
+  top:65%;
+  left:51%;
+}
+
+.page11third .load_6{
+  position: absolute;
+  top:65%;
+  left:69%;
+}
+
+
+
+
+
+.page11third  .loader,
+.page11third .loader:before,
+.page11third   .loader:after {
+  width: 5px; /* update this to control the size */
+  aspect-ratio: .5;
+  display: grid;
+  background: radial-gradient(#000 68%,#0000 72%) center/100% 50% no-repeat;
+  animation: load 1.2s infinite linear calc(var(--_s,0)*.4s);
+  transform: translate(calc(var(--_s,0)*150%));
+ 
+}
+.page11third   .loader:before,
+.page11third   .loader:after {
+  content: "";
+  grid-area: 1/1;
+}
+.page11third  .loader:before {--_s: -1}
+.page11third  .loader:after  {--_s:  1}
+
+@keyframes load {
+  20% {background-position: top   }
+  40% {background-position: bottom}
+  60% {background-position: center}
+}
+
+.page11third .column1 {
+  float: left;
+  width: 20%;
+  padding: 5px; 
+  } 
+  
+  
+  .page11third .column1 img{
+  width: 100%;
+  }
+  
+  .page11third .column1 p{
+  text-align: justify;
+  font-size: 8px;
+  text-align: center;
+  width: 100%;
+  text-transform: capitalize;
+  font-weight: 500;
+  font-family: 'Futura', sans-serif;
+  }
+
+  .page11third .row1{
+    padding-top: 3%;
+    width: 80%;
+    padding-left: 15%;
+  }
+
+  
+  .page11third .row1:after {
+  content: "";
+  display: table;
+  clear: both;
+  }
+
+  .page11third .row2{
+    padding-top: 0%;
+    width: 80%;
+    padding-left: 15%;
+  }
+
+  
+  .page11third .row2:after {
+  content: "";
+  display: table;
+  clear: both;
+  }
+
+  /*****************************************  page ********************************************/
+
+
+.page12{
+  width: 100%;
+  position: absolute;
+  height: 100%;
+
+}
+
+.page12 h1{
+  position:absolute;
+  left:10%;
+  top:4%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #000000;
+  text-transform: uppercase;
+  font-weight: 900;
+
+  
+}
+.page12 h2{
+  position:absolute;
+  top:17%;
+  left:10%;
+  font-size: 25px;
+  color: #000000;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+}
+
+.page12 h3{
+  position:absolute;
+  top:60%;
+  left:30%;
+  font-size: 25px;
+  color: #000000;
+  font-weight: 500;
+  text-align: center;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+ 
+}
+.page12ul .page12column1 {
+  float: left;
+  width: 45%;
+  padding: 3px;
+
+  } 
+  .page12ul .page12column2 {
+    float: left;
+    width:40%;
+    padding:3px; 
+    
+    }
+
+  .page12ul  .page12column1 ul li {
+      font-size: 12px;
+      font-family: 'Futura', sans-serif;
+      font-weight: 500;
+      text-transform: capitalize;
+      text-align: justify;
+    }
+
+ .page12ul   .page12column2 ul li {
+      font-size: 12px;
+      font-family: 'Futura', sans-serif;
+      font-weight: 500;
+      text-transform: capitalize; 
+      text-align: justify; 
+      
+    }
+
+
+  .page12ul .page12row:after {
+  content: "";
+  display: table;
+  clear: both;
+  }
+
+.page12img{
+  position:absolute;
+  top:25%;
+  left:10%;
+  width: 80%;
+}
+
+.page12img img{
+  width: 100%;
+}
+
+.page12ul{
+  position: absolute;
+  top:70%;
+  left:8%;
+  width: 100%;
+
+}
+
+  /*****************************************  page13 ********************************************/
+
+
+.page13{
+  width: 100%;
+  position: absolute;
+  height: 100%;
+
+}
+
+.page13 h1{
+  position:absolute;
+  left:10%;
+  top:4%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #000000;
+  text-transform: uppercase;
+  font-weight: 900;
+
+  
+}
+.page13 h3{
+  width: 80%;
+  position:absolute;
+  top:12%;
+  left:10%;
+  font-size: 12px;
+  color: #000000;
+  font-weight: 500;
+  text-transform: capitalize;
+  text-align: justify;
+  font-family: 'Futura', sans-serif;
+}
+
+.page13firstimg{
+  position:absolute;
+  top:23%;
+  left:20%;
+}
+
+.page13firstimg img{
+  width: 70%;
+}
+
+.page13secondimg{
+  position:absolute;
+  top:60%;
+  left:10%;
+}
+
+.page13secondimg img{
+  width: 100%;
+}
+
+
+.page13secondimg img{
+  width: 90%;
+}
+
+
+  /*****************************************  page13 ********************************************/
+
+
+  .page14{
+    width: 100%;
+    position: absolute;
+    height: 100%;
+  
+  }
+  
+  .page14 h1{
+    position:absolute;
+    left:10%;
+    top:4%;
+    font-size: 30px;
+    font-family: 'Futura', sans-serif;
+    color: #000000;
+    text-transform: uppercase;
+    font-weight: 900; 
+  }
+
+  .page14img{
+    position: absolute;
+    top:40%;
+    width:90%;
+    left: 5%;
+  }
+
+ .page14img img{
+    width: 100%;
+    position: absolute;
+    
+  }
+  .page14 .page14img1 img{
+    width: 28%;
+    position: absolute;
+    left:8%;
+    top:18%;
+    z-index: 5;
+
+  }
+  .page14 .page14img2 img{
+    width: 28%;
+    position: absolute;
+    left:35%;
+    top:18%;
+    z-index: 5;
+  }
+  .page14img1:hover img {
+    -ms-transform: scale(1); /* IE 9 */
+    -webkit-transform: scale(1); /* Safari 3-8 */
+    transform: scale(1.1); 
+  }
+
+
+  .page14img2:hover img {
+    -ms-transform: scale(1); /* IE 9 */
+    -webkit-transform: scale(1); /* Safari 3-8 */
+    transform: scale(1.1); 
+  }
+
+  .page14img3:hover img {
+    -ms-transform: scale(1); /* IE 9 */
+    -webkit-transform: scale(1); /* Safari 3-8 */
+    transform: scale(1.1); 
+  }
+  .page14img4:hover img {
+    -ms-transform: scale(1); /* IE 9 */
+    -webkit-transform: scale(1); /* Safari 3-8 */
+    transform: scale(1.1); 
+  }
+  .page14img5:hover img {
+    -ms-transform: scale(1); /* IE 9 */
+    -webkit-transform: scale(1); /* Safari 3-8 */
+    transform: scale(1.1); 
+  }
+
+  .page14img6:hover img {
+    -ms-transform: scale(1); /* IE 9 */
+    -webkit-transform: scale(1); /* Safari 3-8 */
+    transform: scale(1.1); 
+  }
+
+  .page14  .page14img3 img{
+    width: 28%;
+    position: absolute;
+    left:62%;
+    top:18%;
+    z-index: 5;
+  }
+  .page14 .page14img4 img{
+    width: 28%;
+    position: absolute;
+    left:8%;
+    top:50%;
+    z-index: 5;
+  }
+  .page14 .page14img5 img{
+    width: 28%;
+    position: absolute;
+    left:35%;
+    top:50%;
+    z-index: 5;
+  }
+  .page14 .page14img6 img{
+    width: 28%;
+    position: absolute;
+    left:62%;
+    top:50%;
+    z-index: 5;
+  }
+  .page14 p{
+    width: 80%;
+  position:absolute;
+  bottom:11%;
+  left:10%;
+  font-size: 12px;
+  color: #000000;
+  font-weight: 400;
+  text-transform: capitalize;
+  text-align: justify;
+  font-family: 'Futura', sans-serif;
+  }
+ 
+    /*****************************************  page15 old ********************************************/
+
+/*
+.page15{
+  width: 100%;
+  position: absolute;
+  height: 100%;
+  background-color: #00b7f0;
+}
+.page15 img{
+  width: 100%;
+  height: 100%;
+  position:absolute;
+}
+.page15 h1{
+  position:absolute;
+  left:10%;
+  top:5%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #ffffff;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+
+
+.page15img{
+  position: absolute;
+  top: 18%;
+  width: 100%;
+  left: 2%;
+}
+
+
+.page15img .column {
+  float: left;
+  width: 23%;
+  padding:5px 5px;
+}
+
+.page15img .row {
+position: relative;
+  margin: 0px -10px;
+}
+
+
+.page15img .row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+
+.page15img .card {
+  padding: 10px;
+  text-align: center;
+  position: relative;
+
+}
+
+.page15img .card  img{
+  width:100%;
+position: relative;
+}
+
+.page15img .card  p{
+  font-size: 8px;
+  color: white;
+  text-transform: uppercase;
+  width: 100%;
+  font-family: 'Futura', sans-serif;
+}
+*/
+
+/*****************************************  page16 old ********************************************/
+
+
+/*
+.page16{
+  width: 100%;
+  position: absolute;
+height: 100%;
+
+}
+
+.page16img h1{
+  position:absolute;
+  left:10%;
+  top:4%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #000000;
+  text-transform: uppercase;
+  font-weight: 900;
+  z-index: 2;
+
+  
+}
+.page16img h2{
+  width: 80%;
+  position:absolute;
+  top:12%;
+  left:10%;
+  font-size: 25px;
+  color: #000000;
+  font-weight: 500;
+  text-transform: uppercase;
+  text-align: justify;
+  font-family: 'Futura', sans-serif;
+  z-index: 2;
+}
+
+.page16img img{
+  width: 100%;
+  height: 100%;
+  position:absolute;
+}
+
+.page16 .page16imgpage{
+  position: absolute;
+  top: 23%;
+  width: 80%;
+  left: 10%;
+}
+
+
+ .page16 .page16imgpage img{
+  width: 100%;
+
+}
+
+/*.page16 .page16img{
+  position:absolute;
+  left: 5%;
+  top:20%;
+  width: 80%;
+z-index: 2;
+}
+
+.page16 .page16img img{
+  width: 100%;
+  z-index: 2;
+  
+}
+
+.page16 p{
+  width: 80%;
+  position:absolute;
+  bottom:10%;
+  left:10%;
+  font-size: 14px;
+  color: #000000;
+  font-weight: 500;
+  text-transform: capitalize;
+  text-align: justify;
+  font-family: 'Futura', sans-serif;
+  z-index: 2;
+}
+*/
+    /*****************************************  page15  ********************************************/
+
+
+.page15{
+  width: 100%;
+  position: absolute;
+  height: 100%;
+
+}
+  
+.page15img h1{
+  position:absolute;
+  left:10%;
+  top:4%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #000000;
+  text-transform: uppercase;
+  font-weight: 900;
+  z-index: 2;
+
+  
+}
+.page15img h2{
+  width: 80%;
+  position:absolute;
+  top:12%;
+  left:10%;
+  font-size: 25px;
+  color: #000000;
+  font-weight: 500;
+  text-transform: uppercase;
+  text-align: justify;
+  font-family: 'Futura', sans-serif;
+  z-index: 2;
+}
+
+
+.page15{
+  width: 100%;
+  position: absolute;
+  height: 100%;
+
+}
+
+.page15 h1{
+  position:absolute;
+  left:10%;
+  top:3%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #494949;
+  text-transform: uppercase;
+  font-weight: 900;
+  
+}
+.page15 h2{
+  position:absolute;
+  top:8%;
+  left:10%;
+  font-size: 30px;
+  color: #494949;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+}
+
+.page15 h3{
+  position:absolute;
+  top:20%;
+  left:30%;
+  font-size: 25px;
+  color: #000000;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+}
+
+    
+.Hotspot {
+  background: #fff;
+  border-radius: 32px;
+  border: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+  cursor: pointer;
+  height: 24px;
+  padding: 8px;
+  position: relative;
+  transition: opacity 0.3s;
+  width: 24px;
+ 
+
+}
+
+
+.Hotspot:not([data-visible]) {
+  background: transparent;
+  border: 4px solid #fff;
+  box-shadow: none;
+  height: 32px;
+  pointer-events: none;
+  width: 32px;
+  
+}
+
+.Hotspot:focus {
+  border: 4px solid rgb(0, 128, 200);
+  height: 32px;
+  outline: none;
+  width: 32px;
+}
+
+.Hotspot > * {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+.HotspotAnnotation{
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  color: rgba(0, 0, 0, 0.8);
+  display: block;
+  font-family: Futura, Helvetica Neue, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  left: calc(100% + 1em);
+  max-width: 250px;
+  overflow-wrap: break-word;
+  padding: 0.5em 1em;
+  position: absolute;
+  top: 60%;
+  width: max-content;
+}
+
+.Hotspot:not([data-visible]) > * {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(-50% + 4px));
+  transition: transform 0.3s, opacity 0.3s;
+}
+model-viewer{
+  top:30%;
+  width: 90%;
+  position: absolute;
+  left: 5%;
+}
+
+button{
+  border: transparent;
+  background-color: transparent;
+}
+.btn{
+  width: 60%;
+  position: absolute;
+top: 60%; 
+left: 20%;   
+}
+
+#play {
+ 
+  position: absolute;
+
+}
+
+#play img{
+  width: 30%;
+}
+#Stop {
+  position: absolute;
+  cursor: pointer;
+  left: 25%;
+}
+#Stop img{
+  width: 30%;
+}
+#Stop_1 {
+
+  cursor: pointer;
+  position: absolute;
+  left: 50%;
+}
+
+
+#Stop_1 img{
+  width: 30%;
+}
+#ht1{
+  display: none;
+  font-family: 'Futura', sans-serif;
+
+}
+#ht2{
+  display: none;
+}
+#ht3{
+  display: none;
+}
+#ht4{
+  display: none;
+}
+#ht5{
+  display: none;
+}
+
+
+.page15 h4{
+  position: absolute;
+  font-family: 'Futura', sans-serif;
+  bottom: 27%;
+  left: 10%;
+  width: 80%;
+}
+
+.page15 .page15text{
+  position: absolute;
+  font-family: 'Futura', sans-serif;
+  bottom: 10%;
+  left: 10%;
+  width: 80%;
+}
+
+
+.page15  .page15text p{
+  position:absolute;
+  font-size: 15px;
+  color: #000000;
+  text-transform: capitalize;
+  font-weight: 500;
+  font-family: 'Futura', sans-serif;
+}
+
+.page15text{
+  position: absolute;
+  top: 75%;
+  width: 100%;
+  left: 7%;
+}
+
+/* Float four columns side by side */
+.page15text .column {
+  float: left;
+  width: 22%;
+  padding:5px 5px;
+}
+
+/* Remove extra left and right margins, due to padding */
+.page15text .row {
+position: relative;
+  margin: 0px -15px;
+}
+
+/* Clear floats after the columns */
+.page15text .row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Style the counter cards */
+.page15text .card {
+  text-align: center;
+  position: relative;
+
+}
+
+.page15text .card  img{
+  width:50%;
+position: relative;
+align-items: center;
+}
+
+.page15text .card  p{
+  font-size: 8px;
+  color: rgb(0, 0, 0);
+  text-transform: uppercase;
+  width: 100%;
+  text-align: center;
+  font-family: 'Futura', sans-serif;
+}
+
+/*********************************************** page16 *****************************************************/
+.page16{
+  width: 100%;
+  position: absolute;
+  height: 100%;
+
+}
+
+.page16 h1{
+  position:absolute;
+  left:10%;
+  top:3%;
+  font-size: 30px;
+  font-family: 'Futura', sans-serif;
+  color: #494949;
+  font-weight: 900;
+  text-transform: uppercase;
+  
+}
+.page16 h2{
+  position:absolute;
+  top:8%;
+  left:10%;
+  font-size: 30px;
+  color: #494949;
+  font-weight: 500;
+  font-family: 'Futura', sans-serif;
+  text-transform: uppercase;
+}
+
+.page16 h3{
+  position:absolute;
+  top:20%;
+  left:25%;
+  font-size: 25px;
+  color: #000000;
+  text-transform: uppercase;
+  font-family: 'Futura', sans-serif;
+}
+
+.page16 .page16text{
+  position: absolute;
+  font-family: 'Futura', sans-serif;
+  bottom: 30%;
+  left: 10%;
+  width: 80%;
+}
+
+
+.page16  .page16text p{
+  position:absolute;
+  font-size: 15px;
+  color: #000000;
+  text-transform: capitalize;
+  font-weight: 500;
+  font-family: 'Futura', sans-serif;
+  
+}
+
+.view-button1,.view-button2,.view-button3,.view-button4,.view-button5,.view-button6 {
+  background: #fff;
+  border-radius: 4px;
+  border: none;
+  box-sizing: border-box;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  color: rgba(0, 0, 0, 0.8);
+  display: block;
+  font-family: Futura, Helvetica Neue, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  max-width: 128px;
+  overflow-wrap: break-word;
+  padding: 0.5em 1em;
+  position: absolute;
+  width: max-content;
+  height: max-content;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+
+.page16text{
+  position: absolute;
+  top: 75%;
+  width: 100%;
+  left: 7%;
+}
+
+/* Float four columns side by side */
+.page16text .column {
+  float: left;
+  width: 22%;
+  padding:5px 5px;
+}
+
+/* Remove extra left and right margins, due to padding */
+.page16text .row {
+position: relative;
+  margin: 0px -15px;
+}
+
+/* Clear floats after the columns */
+.page16text .row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Style the counter cards */
+.page16text .card {
+  text-align: center;
+  position: relative;
+
+}
+
+.page16text .card  img{
+  width:50%;
+position: relative;
+align-items: center;
+}
+
+.page16text .card  p{
+  font-size: 8px;
+  color: rgb(0, 0, 0);
+  text-transform: uppercase;
+  width: 100%;
+  text-align: center;
+  font-family: 'Futura', sans-serif;
+}
+  /*****************************************  lastpag_1 ********************************************/
+ .hard_last img{
+  width: 100%;
+  height: 100%;
+  position: absolute;
+ }
+ 
+  .lastpage_1{
+width: 80%;
+left: 10%;
+position: absolute;
+bottom: 10%;
+  }
+
+  .lastpage_1 h1{
+    position: relative;
+  text-align: center;
+   font-size: 20px;
+   font-weight: 150;
+   text-transform: uppercase;
+   font-family: 'Futura', sans-serif;
+   color: #adadad7a;
+      }
+
+
+  .lastpage_1 h2{
+        position: relative;
+      text-align: center;
+       font-size: 20px;
+       font-weight: 150;
+       text-transform: uppercase;
+       font-family: 'Futura', sans-serif;
+       color: #adadad7a;
+          }
+
+    .lastpage_1 p{
+            position: relative;
+          text-align: center;
+           font-size: 13px;
+           font-weight: 150;
+           text-transform: uppercase;
+           font-family: 'Futura', sans-serif;
+           color: #adadad7a;
+              }
+
+    .hard_last .lastpage_1 a{
+                color: #adadad7a;
+              }
+    
+  .hard_last .lastpage_1 h1:hover {
+            color: #fff;
+          }
+
+    .hard_last .lastpage_1 h2:hover {
+            color: #fff;
+          }
+ .hard_last .lastpage_1 p:hover {
+            color: #fff;
+          }
+
+  .hard_last .lastpage_1 a:hover {
+            color: #fff;
+          }
+        /*****hard last2***/
+
+
+ .lastpage_2{
+            width: 80%;
+            left: 5%;
+            position: absolute;
+            bottom: 30%;
+              }
+.qr{
+     width: 50%;
+          height: auto;
+          position: absolute;
+          background-color: #ccc;
+        }
+
+.hard_last1 .qr img{
+  width: 100%;
+  height: auto;
+    position: absolute;
+}
+
+.hard_last1 img{
+  width: 100%;
+  height: 100%;
+  position: absolute;
+ }
+.hard_last1 h1{
+  position: absolute;
+  left:48%;
+  bottom: 10%;
+  font-size: 10px;
+  font-family: 'Futura', sans-serif;
+
+  text-transform: uppercase;
+  color: white;
+  font-weight: 300;
+}
+
+.hard_last1 h2{
+  position: absolute;
+  left:48%;
+  bottom: 7%;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: white;
+  font-weight: 300;
+  font-family: 'Futura', sans-serif;
+
+}
+
+.hard_last1 h3{
+  position: absolute;
+  left:48%;
+  bottom: 4%;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: white;
+  font-weight: 300;
+  font-family: 'Futura', sans-serif;
+
+}
+
+
+
+
+
+
+
+.view-button1,.view-button2,.view-button3,.view-button4,.view-button5,.view-button6 {
+  background: #fff;
+  border-radius: 4px;
+  border: none;
+  box-sizing: border-box;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  color: rgba(0, 0, 0, 0.8);
+  display: block;
+  font-family: 'Futura', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  max-width: 128px;
+  overflow-wrap: break-word;
+  padding: 0.5em 1em;
+  position: absolute;
+  width: max-content;
+  height: max-content;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+
+
+.page10 video{
+  width: 80%;
+  position: absolute;
+  top: 10%;
+  left:5%
+}
+
+
+.footer{
+  position: fixed;
+    bottom: 0px;
+    width: 100%;
+    overflow: hidden;
+    text-align: center;
+
+  
+  }
+
+  .lefticon{
+    float: left;
+    width: 300px;
+    margin-left: 32px;
+  
+  }
+
+  .pf-control-bar-button {
+    float: left;
+    height: 26px;
+    padding-left: 10%;
+    color: #808080
+}
+
+.pf-control-bar-button:hover{
+  color: #000;
+}
+
+  .centericon{
+    position: relative;
+    top: 0px;
+    left: auto;
+    right: auto;
+    margin: 0px auto;
+    width: 420px;
+  
+  }
+
+  .pf-control-bar-button1 {
+    height: 26px;
+    padding-right: 10%;
+    color: #808080
+  }
+  
+  .pf-control-bar-button1:hover{
+  color: #000;
+  }
+
+
+
+
+
+ #pageFld{
+  position: absolute;
+  margin: 0px auto;
+  border: none; 
+  background: none;
+  outline: none; 
+  appearance: none; 
+  -moz-appearance: none; 
+  -webkit-appearance: none;
+  color: #808080;
+  font-size: 20px;
+ 
+}
+
+input[type='number']::-webkit-inner-spin-button, 
+input[type='number']::-webkit-outer-spin-button { 
+    -webkit-appearance: none;    
+    appearance: none;
+    margin: 0;  
+}
+
+
+ .centericon p{ 
+  position: relative;
+    font-size: 20px;
+    text-align: center;
+    color: #4e4e4e9f;
+    width: 150px;
+    text-align: center;
+    height: 26px;
+    font-family: 'Futura', sans-serif;
+    overflow: visible;
+    margin-left: 25%;
+  }
+
+
+  
+.righticon{
+  float: right;
+    width: 104px;
+    margin-right: 32px;
+
+}
+
+.trans{
+  position: absolute;
+  overflow: hidden;
+  top: 0px;
+  left: 0px;
+  right: auto;
+  opacity: 0.5;
+  background-color: #00b7ffd7;
+}
