@@ -318,7 +318,7 @@ footer {
   display: block;
   align-items: center;
   margin-bottom: 0;
-  background-color: rgba(0, 0, 0, 0.836);
+  background-color: rgb(255, 255, 255);
   border-radius: 10px;
   padding: 4px 3px;
   text-transform: uppercase;
@@ -330,17 +330,18 @@ footer {
 
 .navbar1 li a {
   font-size: 0.9vw;
-  font-weight: 500
+  font-weight: 800
 }
 
 .dropbtn {
-  color: #ffffff;
+  color: #000000;
   padding: 8px 20px;
   border: none;
   border-radius: 5px;
   display: inline-flex;
   align-items: center;
   transition: 1s;
+  font-weight: bold;
 }
 
 .dropbtn i {
