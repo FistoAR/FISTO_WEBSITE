@@ -122,7 +122,7 @@ nav {
 .navbar1 a.active {
   /* background: #323c4e; */
   border-radius: 10px;
-  color: rgb(156, 156, 156);
+  color: #00a3f3;
   letter-spacing: 3px;
   transition: 1s;
 }
